@@ -2,6 +2,7 @@
 import "../styles/index.css";
 import SEO from "../components/Seo.astro";
 import Sidebar from "../components/Sidebar.astro";
+import boldItalicFont from "../assets/fonts/EBGaramond-BoldItalic.woff2?url";
 
 interface Props {
   title: string;
@@ -19,6 +20,8 @@ const { title, description, keywords, sidebar = true } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {/* The current menu item uses this font: load it early so the menu does not flicker */}
+    {sidebar && <link rel="preload" href={boldItalicFont} as="font" type="font/woff2" crossorigin />}
     <meta name="generator" content={Astro.generator} />
     <SEO title={title} description={description} keywords={keywords} />
     <script

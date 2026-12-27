@@ -29,7 +29,7 @@
   font-family: "EBGaramond";
   font-weight: bold;
   font-style: italic;
-  font-display: swap;
+  font-display: block; /* Never show the menu in a fallback font */
   src: local("EBGaramond"), local("EBGaramond-BoldItalic"), local("EBGaramond BoldItalic"),
     url("../assets/fonts/EBGaramond-BoldItalic.woff2") format("woff2");
 }
