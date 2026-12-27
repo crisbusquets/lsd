@@ -1,7 +1,6 @@
 ---
 import { Image } from "astro:assets";
 import contactoTitle from "../assets/resources/titles/contacto.svg";
-import sparkleGIF from "../assets/resources/ui/bengala.gif";
 import Layout from "../layouts/Layout.astro";
 import ContactForm from "../components/ContactForm.astro";
 
@@ -20,7 +19,7 @@ const pageKeywords = "contacto Lluís Sallés, consultoría branding, colaboraci
         <ContactForm />
       </div>
       <div class="sparkle">
-        <Image src={sparkleGIF} alt="Bengala" />
+        <video src="/video/bengala.mp4" width="250" height="188" aria-label="Bengala" autoplay loop muted playsinline></video>
         <caption> Your goal should be to shine! </caption>
       </div>
     </div>
