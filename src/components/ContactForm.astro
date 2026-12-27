@@ -1,3 +1,11 @@
+---
+// Spam check, in two parts:
+// 1. The visitor answers the question.
+// 2. "bot-field" starts filled in, and Netlify discards any message where it has text.
+//    Only the script below empties it, and only after a right answer.
+// The button stays disabled without JavaScript, so nobody loses a message.
+---
+
 <form
   id="contactForm"
   name="contacto"
@@ -8,6 +16,7 @@
   novalidate
 >
   <input type="hidden" name="form-name" value="contacto" />
+  <input type="hidden" name="bot-field" value="pendiente" />
   <div>
     <label class="first" for="fullname">Nombre</label>
     <input id="fullname" name="fullname" type="text" required data-error="⚠ Este campo es obligatorio" />
@@ -34,22 +43,50 @@
     />
     <span class="error-message"></span>
   </div>
-  <button type="submit">Enviar</button>
+  <button type="submit" disabled>Enviar</button>
+  <noscript><p>Activa JavaScript en tu navegador para enviar el formulario.</p></noscript>
 </form>
 
 <script>
-  const captchaAnswer = /^(de\s*muchos\s*,?\s*uno|uno\s*de\s*muchos)$/i;
+  // Accepts the usual translations in Spanish, Catalan and English
+  const rightAnswers = [
+    /^(de|de entre|entre|a partir de|desde) (los )?muchos (a )?(uno|uno solo|un solo)$/,
+    /^(uno|uno solo) (de|de entre|entre|a partir de) (los )?muchos$/,
+    /^(de|d entre|de entre|a partir de) molts (un|u|un sol)$/,
+    /^(un|u|un sol) (de|d entre|de entre|a partir de) molts$/,
+    /^(out of|from) many (comes )?one$/,
+    /^one (out of|from|of) many$/,
+  ];
+
+  // "De muchos, UNO." becomes "de muchos uno"
+  const simplify = (text: string) =>
+    text
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z]+/g, " ")
+      .trim();
+
+  const isRightAnswer = (text: string) => rightAnswers.some((answer) => answer.test(simplify(text)));
+
   const form = document.querySelector<HTMLFormElement>("#contactForm")!;
+  const botField = form.querySelector<HTMLInputElement>("[name='bot-field']")!;
+  form.querySelector("button")!.disabled = false;
 
   form.addEventListener("submit", (event) => {
+    let isFormValid = true;
+
     form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[required]").forEach((field) => {
       field.value = field.value.trim();
-      const isValid = field.checkValidity() && (field.name !== "captcha" || captchaAnswer.test(field.value));
+      const isValid = field.checkValidity() && (field.name !== "captcha" || isRightAnswer(field.value));
 
       field.classList.toggle("error-input", !isValid);
       field.nextElementSibling!.textContent = isValid ? "" : field.dataset.error!;
-      if (!isValid) event.preventDefault();
+      if (!isValid) isFormValid = false;
     });
+
+    if (isFormValid) botField.value = "";
+    else event.preventDefault();
   });
 </script>
 
