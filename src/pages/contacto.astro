@@ -19,12 +19,20 @@ const pageKeywords = "contacto Lluís Sallés, consultoría branding, colaboraci
         <ContactForm />
       </div>
       <div class="sparkle">
-        <video src="/video/bengala.mp4" width="250" height="188" aria-label="Bengala" autoplay loop muted playsinline></video>
+        <video data-src="/video/bengala.mp4" width="250" height="188" aria-label="Bengala" autoplay loop muted playsinline></video>
         <caption> Your goal should be to shine! </caption>
       </div>
     </div>
   </div>
 </Layout>
+
+<script>
+  // Decorative and heavy: load it after everything else
+  window.addEventListener("load", () => {
+    const sparkler = document.querySelector<HTMLVideoElement>(".sparkle video");
+    if (sparkler) sparkler.src = sparkler.dataset.src!;
+  });
+</script>
 
 <style>
   div.form-container {
