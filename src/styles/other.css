@@ -1,7 +1,3 @@
-:root {
-  --transition-time-default: 500ms; /* Temporarily increase to test */
-}
-
 *,
 *:before,
 *:after {
@@ -14,23 +10,12 @@ body {
   font-size: var(--text-md);
 }
 
-.mobile-only {
-  display: none !important;
-}
-
-.desktop-only {
-  display: none !important;
-}
-
 a:hover,
 input:hover,
 textarea:hover,
 button:hover,
 header img,
-a > i,
-nav a > i,
-#navigation-icon,
-#navigation-icon-close {
+a > i {
   cursor: var(--cursor-pointer);
 }
 
@@ -66,13 +51,15 @@ div.lateral {
   display: flex;
   flex-flow: column wrap;
   justify-content: space-between;
-  flex: 0 1 180px;
+  flex: 0 0 180px;
   margin: 0 var(--section-lateral-margin) 0 0;
   height: var(--layout-height-full);
 }
 
 div.content {
   flex: 1 1 880px;
+  min-width: 0; /* Let the card shrink below its longest word or image */
+  overflow-wrap: break-word;
   height: auto;
   background-color: var(--color-background);
   box-shadow: var(--shadow-default);
@@ -108,45 +95,14 @@ ul.basic li {
   background-image: url("../assets/resources/ui/basic2.svg");
 }
 
-#navigation-icon-close {
-  top: var(--space-md);
-  right: var(--space-md);
-  position: fixed;
-  z-index: 1;
-}
-
-#navigation-icon,
-#navigation-icon-close {
-  font-size: 1.7rem;
-  margin: var(--space-sm);
-}
-
-.menumobile {
-  position: absolute;
-  display: none;
-  z-index: 9;
-}
-
-.menumobile.open {
-  display: flex;
-}
-
-.open {
-  background-color: var(--color-primary);
-  position: fixed;
-  top: 0;
-  left: 0;
+/* Tablets and small laptops: the full margin does not fit */
+@media (max-width: 1195px) {
+  div.lateral {
+    margin-right: var(--space-2xl);
+  }
 }
 
 @media (max-width: 768px) {
-  .mobile-only {
-    display: block !important;
-  }
-
-  .desktop-only {
-    display: none !important;
-  }
-
   header {
     flex-direction: row;
     justify-content: space-between;

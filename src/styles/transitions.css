@@ -2,7 +2,7 @@
 .content-video,
 .intro,
 .silhouette {
-  animation: fadeIn var(--transition-time-default) ease-in-out;
+  animation: fadeIn 500ms ease-in-out;
 }
 
 @keyframes fadeIn {
@@ -21,6 +21,6 @@
   .content-video,
   .intro,
   .silhouette {
-    animation-duration: var(--transition-time-tablet);
+    animation: none;
   }
 }

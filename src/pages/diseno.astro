@@ -1,5 +1,5 @@
 ---
-import Page from "../layouts/Page.astro";
+import Layout from "../layouts/Layout.astro";
 import { Image } from "astro:assets";
 import disenoTitle from "../assets/resources/titles/diseno.svg";
 import DisenoDesktop from "../components/DisenoDesktop.astro";
@@ -11,7 +11,7 @@ const pageDescription =
 const pageKeywords = "portfolio diseño, branding, identidad corporativa, diseño gráfico, proyectos comerciales";
 ---
 
-<Page title={pageTitle} description={pageDescription} keywords={pageKeywords}>
+<Layout title={pageTitle} description={pageDescription} keywords={pageKeywords}>
   <div class="content">
     <h1>
       <Image src={disenoTitle} alt="Diseño y portfolio Lluís Sallés" class="page-title-svg" />
@@ -24,7 +24,7 @@ const pageKeywords = "portfolio diseño, branding, identidad corporativa, diseñ
       <DisenoMobile />
     </div>
   </div>
-</Page>
+</Layout>
 
 <script>
   function handleView() {

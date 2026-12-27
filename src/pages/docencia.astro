@@ -11,9 +11,7 @@ import logoEAD from "../assets/resources/logos/ead.svg";
 import logoIED from "../assets/resources/logos/ied.svg";
 import logoEsart from "../assets/resources/logos/esart.svg";
 import logoAitex from "../assets/resources/logos/aitex.svg";
-import Page from "../layouts/Page.astro";
-
-const { pathname } = Astro.url;
+import Layout from "../layouts/Layout.astro";
 
 const pageTitle = "Experiencia docente de Lluís Sallés - Profesor Universitario";
 const pageDescription =
@@ -21,7 +19,7 @@ const pageDescription =
 const pageKeywords = "docencia universitaria, Elisava, UAB, diseño gráfico, branding, identidad corporativa";
 ---
 
-<Page title={pageTitle} description={pageDescription} keywords={pageKeywords}>
+<Layout title={pageTitle} description={pageDescription} keywords={pageKeywords}>
   <div class="content">
     <h1>
       <Image src={docenciaTitle} alt="Docencia Lluís Sallés." class="page-title-svg" />
@@ -30,7 +28,7 @@ const pageKeywords = "docencia universitaria, Elisava, UAB, diseño gráfico, br
       <i>Elisava UVic. Facultad de diseño e ingeniería de Barcelona</i>. Desde 1993 hasta julio de 2011 profesor de
       <strong>Proyectos, Identidad corporativa, señalética y otras asignaturas</strong>
       en la especialidad de Diseño Gráfico. Desde el 2016 ha impartido classes en las siguientes asignaturas, así como en
-      los <a href="/workshops" class:list={["nav-link", { active: pathname === "/workshops" }]}>workshops</a> para Wolkswagen
+      los <a href="/workshops">workshops</a> para Wolkswagen
       y Danone:
     </p>
 
@@ -257,7 +255,7 @@ const pageKeywords = "docencia universitaria, Elisava, UAB, diseño gráfico, br
       <Image src={logoAitex} alt="Aitex" />
     </div>
   </div>
-</Page>
+</Layout>
 
 <style>
   @media (max-width: 768px) {
@@ -276,14 +274,8 @@ const pageKeywords = "docencia universitaria, Elisava, UAB, diseño gráfico, br
 
   img.teaching-image {
     margin: var(--space-xl) 0 0 0;
-  }
-
-  @media (max-width: 768px) {
-    img.teaching-image {
-      max-width: 804px;
-      width: 100%;
-      height: auto;
-    }
+    max-width: 100%;
+    height: auto;
   }
 
   span.caption {
@@ -305,6 +297,17 @@ const pageKeywords = "docencia universitaria, Elisava, UAB, diseño gráfico, br
       ". . . .";
     align-items: center;
     justify-items: flex-end;
+  }
+
+  .logo-grid img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 1024px) {
+    .logo-grid {
+      column-gap: var(--space-md);
+    }
   }
 
   @media (max-width: 768px) {

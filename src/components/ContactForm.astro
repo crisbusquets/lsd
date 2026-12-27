@@ -1,89 +1,54 @@
----
-
----
-
 <form
   id="contactForm"
   name="contacto"
   method="POST"
   data-netlify="true"
   data-netlify-honeypot="bot-field"
-  action="/gracias"
+  action="/gracias/"
   novalidate
 >
   <input type="hidden" name="form-name" value="contacto" />
   <div>
     <label class="first" for="fullname">Nombre</label>
-    <input id="fullname" name="fullname" type="text" required />
+    <input id="fullname" name="fullname" type="text" required data-error="⚠ Este campo es obligatorio" />
     <span class="error-message"></span>
   </div>
   <div>
     <label for="email">Email</label>
-    <input id="email" name="email" type="email" required />
+    <input id="email" name="email" type="email" required data-error="⚠ Asegúrate de que el email es válido" />
     <span class="error-message"></span>
   </div>
   <div>
     <label for="message">Mensaje</label>
-    <textarea id="message" name="message" required></textarea>
+    <textarea id="message" name="message" required data-error="⚠ Este campo es obligatorio"></textarea>
     <span class="error-message"></span>
   </div>
   <div>
     <label for="captcha">¿Qué significa "E pluribus unum"?</label>
-    <input id="captcha" name="captcha" type="text" required />
+    <input
+      id="captcha"
+      name="captcha"
+      type="text"
+      required
+      data-error="Respuesta incorrecta. Asegúrate de que la has escrito bien."
+    />
     <span class="error-message"></span>
   </div>
   <button type="submit">Enviar</button>
 </form>
 
 <script>
-  import { z } from "zod";
+  const captchaAnswer = /^(de\s*muchos\s*,?\s*uno|uno\s*de\s*muchos)$/i;
+  const form = document.querySelector<HTMLFormElement>("#contactForm")!;
 
-  const schema = z.object({
-    fullname: z.string().min(1, "\u26A0 Este campo es obligatorio"),
-    email: z.string().email("\u26A0 Asegúrate de que el email es válido"),
-    message: z.string().min(1, "\u26A0 Este campo es obligatorio"),
-    captcha: z
-      .string()
-      .regex(
-        /^(de\s*muchos\s*,?\s*uno|uno\s*de\s*muchos)$/i,
-        "Respuesta incorrecta. Asegúrate de que la has escrito bien."
-      ),
-  });
+  form.addEventListener("submit", (event) => {
+    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[required]").forEach((field) => {
+      field.value = field.value.trim();
+      const isValid = field.checkValidity() && (field.name !== "captcha" || captchaAnswer.test(field.value));
 
-  document.addEventListener("DOMContentLoaded", () => {
-    const form = document.getElementById("contactForm") as HTMLFormElement;
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-
-      // Clear previous errors
-      document.querySelectorAll(".error-message").forEach((span) => (span.textContent = ""));
-      document.querySelectorAll(".error-input").forEach((input) => input.classList.remove("error-input"));
-
-      const formData = new FormData(form);
-      const data = {
-        fullname: formData.get("fullname")?.trim() || "",
-        email: formData.get("email")?.trim() || "",
-        message: formData.get("message")?.trim() || "",
-        captcha: formData.get("captcha")?.trim() || "",
-      };
-
-      try {
-        schema.parse(data);
-        form.submit();
-      } catch (err) {
-        if (err instanceof z.ZodError) {
-          err.errors.forEach((error) => {
-            const field = error.path[0];
-            const element = document.getElementById(field);
-            if (element) {
-              element.classList.add("error-input");
-              const errorSpan = element.nextElementSibling;
-              if (errorSpan) errorSpan.textContent = error.message;
-            }
-          });
-        }
-      }
+      field.classList.toggle("error-input", !isValid);
+      field.nextElementSibling!.textContent = isValid ? "" : field.dataset.error!;
+      if (!isValid) event.preventDefault();
     });
   });
 </script>

@@ -1,4 +1,6 @@
 ---
+// This content exists twice: DisenoDesktop.astro and DisenoMobile.astro.
+// Apply every text or image change to both files.
 import { Image } from "astro:assets";
 import tous01 from "../assets/resources/portfolio/00_tous_concept-book.jpg";
 import tous02 from "../assets/resources/portfolio/01_tous_concept-book.jpg";
@@ -271,6 +273,11 @@ import ardi from "../assets/resources/portfolio/13_ARDI_director-arte.jpg";
   .desktop-images {
     flex: 1 1 20%;
     order: 2;
+  }
+  @media (max-width: 899px) {
+    .desktop-projects {
+      margin-right: var(--space-lg);
+    }
   }
   img.design-image {
     width: 220px;

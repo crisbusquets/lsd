@@ -9,13 +9,12 @@ const pageKeywords =
   "Lluís Sallés, branding, naming, storytelling, design thinking, docencia universitaria, investigación, Elisava";
 ---
 
-<Layout title={pageTitle} description={pageDescription} keywords={pageKeywords}>
+<Layout sidebar={false} title={pageTitle} description={pageDescription} keywords={pageKeywords}>
   <Hero />
 
   <div class="content-video">
     <video width="100%" height="auto" controls autoplay loop preload="auto" playsinline>
       <source src="/video/lsd-video-loop.mp4" type="video/mp4" />
-      <source src="/video/lsd-video-loop.webm" type="video/webm" />
       Tu navegador no da soporte a vídeos.
     </video>
   </div>

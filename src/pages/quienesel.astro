@@ -1,5 +1,5 @@
 ---
-import Page from "../layouts/Page.astro";
+import Layout from "../layouts/Layout.astro";
 import { Image } from "astro:assets";
 import quieneselTitle from "../assets/resources/titles/quien-es-el.svg";
 import divider from "../assets/resources/ui/divider.svg";
@@ -11,7 +11,7 @@ const pageKeywords =
   "Lluís Sallés biografía, brand manager, copy creativo, docente universitario, investigador, Elisava";
 ---
 
-<Page title={pageTitle} description={pageDescription} keywords={pageKeywords}>
+<Layout title={pageTitle} description={pageDescription} keywords={pageKeywords}>
   <div class="content">
     <h1>
       <Image src={quieneselTitle} alt="Quien es Lluís Sallés" class="page-title-svg" />
@@ -57,12 +57,9 @@ const pageKeywords =
       parangón, sin la cual mi avatar algorítmico sería una quimera. ¡Gracias Cris!
     </p>
   </div>
-</Page>
+</Layout>
 
 <style>
-  .indent {
-    margin: 0 0 0 var(--space-lg);
-  }
   img.divider {
     margin: var(--space-2xl) 0 var(--space-lg) 0;
   }
