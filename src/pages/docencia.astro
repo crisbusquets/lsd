@@ -274,14 +274,8 @@ const pageKeywords = "docencia universitaria, Elisava, UAB, diseño gráfico, br
 
   img.teaching-image {
     margin: var(--space-xl) 0 0 0;
-  }
-
-  @media (max-width: 768px) {
-    img.teaching-image {
-      max-width: 804px;
-      width: 100%;
-      height: auto;
-    }
+    max-width: 100%;
+    height: auto;
   }
 
   span.caption {
@@ -303,6 +297,17 @@ const pageKeywords = "docencia universitaria, Elisava, UAB, diseño gráfico, br
       ". . . .";
     align-items: center;
     justify-items: flex-end;
+  }
+
+  .logo-grid img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 1024px) {
+    .logo-grid {
+      column-gap: var(--space-md);
+    }
   }
 
   @media (max-width: 768px) {

@@ -40,10 +40,18 @@ const pageKeywords = "contacto Lluís Sallés, consultoría branding, colaboraci
     flex: 0 0 250px;
   }
   @media (max-width: 768px) {
+    div.form {
+      flex-basis: 100%;
+      margin: 0 0 var(--space-xl) 0;
+    }
     div.sparkle {
       flex: 0 0 100%;
       text-align: center;
     }
+  }
+  div.sparkle video {
+    max-width: 100%;
+    height: auto;
   }
   caption {
     padding: var(--space-sm) 0;

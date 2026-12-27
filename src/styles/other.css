@@ -51,13 +51,15 @@ div.lateral {
   display: flex;
   flex-flow: column wrap;
   justify-content: space-between;
-  flex: 0 1 180px;
+  flex: 0 0 180px;
   margin: 0 var(--section-lateral-margin) 0 0;
   height: var(--layout-height-full);
 }
 
 div.content {
   flex: 1 1 880px;
+  min-width: 0; /* Let the card shrink below its longest word or image */
+  overflow-wrap: break-word;
   height: auto;
   background-color: var(--color-background);
   box-shadow: var(--shadow-default);
@@ -91,6 +93,13 @@ ul.ornamental li {
 
 ul.basic li {
   background-image: url("../assets/resources/ui/basic2.svg");
+}
+
+/* Tablets and small laptops: the full margin does not fit */
+@media (max-width: 1195px) {
+  div.lateral {
+    margin-right: var(--space-2xl);
+  }
 }
 
 @media (max-width: 768px) {

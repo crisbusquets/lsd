@@ -87,9 +87,10 @@ const pageKeywords = "publicaciones académicas, libros diseño, artículos bran
       ". .";
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 899px) {
     div.publications-grid {
       gap: var(--space-md) 0;
+      grid-template-columns: minmax(0, 1fr);
       grid-template-rows: 1fr;
       margin: 0 0 var(--space-xl) 0;
       grid-template-areas: ".";
@@ -113,6 +114,9 @@ const pageKeywords = "publicaciones académicas, libros diseño, artículos bran
   @media (max-width: 768px) {
     div.publication-img img {
       height: 250px;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: left;
     }
   }
 </style>
