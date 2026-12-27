@@ -1,15 +1,16 @@
 ---
 import "../styles/index.css";
 import SEO from "../components/Seo.astro";
+import Sidebar from "../components/Sidebar.astro";
 
-interface PageProps {
+interface Props {
   title: string;
   description: string;
   keywords: string;
-  children: any;
+  sidebar?: boolean;
 }
 
-const { title, description, keywords, children } = Astro.props as PageProps;
+const { title, description, keywords, sidebar = true } = Astro.props;
 ---
 
 <!doctype html>
@@ -21,13 +22,15 @@ const { title, description, keywords, children } = Astro.props as PageProps;
     <meta name="generator" content={Astro.generator} />
     <SEO title={title} description={description} keywords={keywords} />
     <script
+      is:inline
       defer
       data-domain="lluissallesdiego.com"
       src="https://plausible.io/js/script.file-downloads.outbound-links.js"></script>
   </head>
   <body>
-    <div class="wrapper" data-astro-transition-scope>
-      <div class="container">
+    <div class="wrapper">
+      <div class:list={["container", { "no-sidebar": !sidebar }]}>
+        {sidebar && <Sidebar />}
         <slot />
       </div>
     </div>
@@ -35,7 +38,7 @@ const { title, description, keywords, children } = Astro.props as PageProps;
 </html>
 
 <style>
-  div.container {
+  div.no-sidebar {
     flex-wrap: wrap;
   }
 </style>

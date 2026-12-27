@@ -1,5 +1,5 @@
 ---
-import Page from "../layouts/Page.astro";
+import Layout from "../layouts/Layout.astro";
 import { Image } from "astro:assets";
 import workshopsTitle from "../assets/resources/titles/workshops.svg";
 import workshopElisava from "../assets/resources/teaching/lluis-salles-elisava.jpg";
@@ -9,7 +9,7 @@ const pageDescription = "Workshops especializados en branding y diseño para emp
 const pageKeywords = "workshops diseño, talleres branding, formación empresarial, Volkswagen, Danone";
 ---
 
-<Page title={pageTitle} description={pageDescription} keywords={pageKeywords}>
+<Layout title={pageTitle} description={pageDescription} keywords={pageKeywords}>
   <div class="content">
     <h1>
       <Image src={workshopsTitle} alt="Workshops Lluís Sallés" class="page-title-svg" />
@@ -48,7 +48,7 @@ const pageKeywords = "workshops diseño, talleres branding, formación empresari
       </li>
     </ul>
   </div>
-</Page>
+</Layout>
 
 <style>
   p:nth-of-type(n + 2) {

@@ -1,5 +1,5 @@
 ---
-import Page from "../layouts/Page.astro";
+import Layout from "../layouts/Layout.astro";
 import { Image } from "astro:assets";
 import publicacionesTitle from "../assets/resources/titles/publicaciones.svg";
 import articulosTitle from "../assets/resources/titles/articulos.svg";
@@ -22,7 +22,7 @@ const pageDescription = "Libros, artículos académicos y publicaciones sobre di
 const pageKeywords = "publicaciones académicas, libros diseño, artículos branding, investigación académica";
 ---
 
-<Page title={pageTitle} description={pageDescription} keywords={pageKeywords}>
+<Layout title={pageTitle} description={pageDescription} keywords={pageKeywords}>
   <div class="content">
     <h1>
       <Image src={publicacionesTitle} alt="Publicaciones Lluís Sallés." class="page-title-svg" />
@@ -374,7 +374,7 @@ const pageKeywords = "publicaciones académicas, libros diseño, artículos bran
       Fadzine Express. Publicación Online de ADGFAD (Noviembre 2009).
     </p>
   </div>
-</Page>
+</Layout>
 
 <style>
   div.publications-grid {

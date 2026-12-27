@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import contactoTitle from "../assets/resources/titles/contacto.svg";
 import sparkleGIF from "../assets/resources/ui/bengala.gif";
-import Page from "../layouts/Page.astro";
+import Layout from "../layouts/Layout.astro";
 import ContactForm from "../components/ContactForm.astro";
 
 const pageTitle = "Contacta con Lluís Sallés - Consultoría y colaboraciones";
@@ -10,7 +10,7 @@ const pageDescription = "Formulario de contacto para consultas profesionales, ac
 const pageKeywords = "contacto Lluís Sallés, consultoría branding, colaboraciones académicas, asesoría diseño";
 ---
 
-<Page title={pageTitle} description={pageDescription} keywords={pageKeywords}>
+<Layout title={pageTitle} description={pageDescription} keywords={pageKeywords}>
   <div class="content">
     <h1>
       <Image src={contactoTitle} alt="Contacto Lluís Sallés." class="page-title-svg" />
@@ -25,7 +25,7 @@ const pageKeywords = "contacto Lluís Sallés, consultoría branding, colaboraci
       </div>
     </div>
   </div>
-</Page>
+</Layout>
 
 <style>
   div.form-container {
