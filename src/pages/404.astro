@@ -1,0 +1,15 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const pageTitle = "Página no encontrada - Lluís Sallés";
+const pageDescription = "La página que buscas no existe o ha cambiado de dirección.";
+const pageKeywords = "Lluís Sallés";
+---
+
+<Layout title={pageTitle} description={pageDescription} keywords={pageKeywords} noindex>
+  <div class="content">
+    <h1>Página no encontrada</h1>
+    <p>La página que buscas no existe o ha cambiado de dirección.</p>
+    <p><a href="/">Volver al inicio</a>.</p>
+  </div>
+</Layout>

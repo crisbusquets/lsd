@@ -9,9 +9,10 @@ interface Props {
   description: string;
   keywords: string;
   sidebar?: boolean;
+  noindex?: boolean;
 }
 
-const { title, description, keywords, sidebar = true } = Astro.props;
+const { title, description, keywords, sidebar = true, noindex } = Astro.props;
 ---
 
 <!doctype html>
@@ -23,7 +24,7 @@ const { title, description, keywords, sidebar = true } = Astro.props;
     {/* The current menu item uses this font: load it early so the menu does not flicker */}
     {sidebar && <link rel="preload" href={boldItalicFont} as="font" type="font/woff2" crossorigin />}
     <meta name="generator" content={Astro.generator} />
-    <SEO title={title} description={description} keywords={keywords} />
+    <SEO title={title} description={description} keywords={keywords} noindex={noindex} />
     <script
       is:inline
       defer
