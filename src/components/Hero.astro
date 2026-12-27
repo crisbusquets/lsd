@@ -3,7 +3,6 @@ import Navigation from "./Navigation.astro";
 import { Image } from "astro:assets";
 import signature from "../assets/resources/titles/lluis-salles-signature.svg";
 import silhouette from "../assets/resources/ui/lluis-salles-silhouette-v2.svg";
-const { pathname } = Astro.url;
 ---
 
 <div class="lateral-home">
@@ -29,11 +28,9 @@ const { pathname } = Astro.url;
     </p>
     <p>
       <i
-        >Ahora, convertido en un <a href="/quienesel" class:list={["nav-link", { active: pathname === "/quienesel" }]}
+        >Ahora, convertido en un <a href="/quienesel"
           >quincuagenario</a
-        >, quizás ya solo adquiera sentido al <a
-          href="/publicaciones"
-          class:list={["nav-link", { active: pathname === "/publicaciones" }]}>escribir</a
+        >, quizás ya solo adquiera sentido al <a href="/publicaciones">escribir</a
         >.</i
       >
     </p>

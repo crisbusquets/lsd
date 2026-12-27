@@ -1,5 +1,15 @@
 ---
-const { pathname } = Astro.url;
+// Built URLs end with "/", links do not
+const current = Astro.url.pathname.replace(/\/$/, "");
+
+const links = [
+  { href: "/quienesel", text: "¿Quién es él?" },
+  { href: "/publicaciones", text: "Publicaciones" },
+  { href: "/docencia", text: "Docencia" },
+  { href: "/conferencias", text: "Conferencias" },
+  { href: "/diseno", text: "Diseño" },
+  { href: "/contacto", text: "Contacto" },
+];
 ---
 
 <nav>
@@ -9,16 +19,15 @@ const { pathname } = Astro.url;
   </button>
 
   <ul id="main-menu" class="nav-menu">
-    <li><a href="/quienesel" class:list={["nav-link", { active: pathname === "/quienesel" }]}>¿Quién es él?</a></li>
-    <li>
-      <a href="/publicaciones" class:list={["nav-link", { active: pathname === "/publicaciones" }]}>Publicaciones</a>
-    </li>
-    <li><a href="/docencia" class:list={["nav-link", { active: pathname === "/docencia" }]}>Docencia</a></li>
-    <li>
-      <a href="/conferencias" class:list={["nav-link", { active: pathname === "/conferencias" }]}>Conferencias</a>
-    </li>
-    <li><a href="/diseno" class:list={["nav-link", { active: pathname === "/diseno" }]}>Diseño</a></li>
-    <li><a href="/contacto" class:list={["nav-link", { active: pathname === "/contacto" }]}>Contacto</a></li>
+    {
+      links.map(({ href, text }) => (
+        <li>
+          <a href={href} class:list={["nav-link", { active: current === href }]} aria-current={current === href ? "page" : undefined}>
+            {text}
+          </a>
+        </li>
+      ))
+    }
   </ul>
 </nav>
 

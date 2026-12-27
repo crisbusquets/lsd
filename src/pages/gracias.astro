@@ -1,0 +1,19 @@
+---
+import { Image } from "astro:assets";
+import graciasTitle from "../assets/resources/titles/gracias.svg";
+import Page from "../layouts/Page.astro";
+
+const pageTitle = "Gracias por tu mensaje - Lluís Sallés";
+const pageDescription = "Tu mensaje se ha enviado correctamente.";
+const pageKeywords = "contacto Lluís Sallés";
+---
+
+<Page title={pageTitle} description={pageDescription} keywords={pageKeywords}>
+  <div class="content">
+    <h1>
+      <Image src={graciasTitle} alt="Gracias" class="page-title-svg" />
+    </h1>
+    <p>Tu mensaje se ha enviado correctamente.</p>
+    <p><a href="/">Volver al inicio</a>.</p>
+  </div>
+</Page>
