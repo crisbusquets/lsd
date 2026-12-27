@@ -1,14 +1,14 @@
 ---
-// Built URLs end with "/", links do not
-const current = Astro.url.pathname.replace(/\/$/, "");
+// Links end with "/", like the final URLs, to avoid a redirect on every click
+const current = Astro.url.pathname.replace(/\/?$/, "/");
 
 const links = [
-  { href: "/quienesel", text: "¿Quién es él?" },
-  { href: "/publicaciones", text: "Publicaciones" },
-  { href: "/docencia", text: "Docencia" },
-  { href: "/conferencias", text: "Conferencias" },
-  { href: "/diseno", text: "Diseño" },
-  { href: "/contacto", text: "Contacto" },
+  { href: "/quienesel/", text: "¿Quién es él?" },
+  { href: "/publicaciones/", text: "Publicaciones" },
+  { href: "/docencia/", text: "Docencia" },
+  { href: "/conferencias/", text: "Conferencias" },
+  { href: "/diseno/", text: "Diseño" },
+  { href: "/contacto/", text: "Contacto" },
 ];
 ---
 
