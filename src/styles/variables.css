@@ -1,7 +1,5 @@
 :root {
   /* Breakpoints */
-  --breakpoint-mobile: 768px;
-  --breakpoint-tablet: 899px;
   --breakpoint-max-width: 1200px;
 
   /* Spacing System */
@@ -13,7 +11,6 @@
   --space-3xl: 64px;
 
   /* Layout-specific spacing */
-  --section-intro-margin: 180px;
   --section-lateral-margin: 120px;
   --layout-height-full: 100vh;
 
@@ -38,9 +35,7 @@
 
   /* Transitions */
   --duration-default: 300ms;
-  --duration-mobile: 0ms;
   --transition-base: all var(--duration-default) ease-in-out;
-  --transition-mobile: all var(--duration-mobile) ease-in-out;
 
   /* Effects */
   --shadow-default: 0 0 27px rgba(192, 192, 192, 0.5);

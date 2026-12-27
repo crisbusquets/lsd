@@ -4,8 +4,7 @@
   font-style: normal;
   font-display: swap;
   src: local("EBGaramond"), local("EBGaramond-Regular"), local("EBGaramond Regular"),
-    url(".././assets/fonts/EBGaramond-Regular.woff2") format("woff2"),
-    url(".././assets/fonts/EBGaramond-Regular.woff") format("woff");
+    url("../assets/fonts/EBGaramond-Regular.woff2") format("woff2");
 }
 
 @font-face {
@@ -14,8 +13,7 @@
   font-style: normal;
   font-display: swap;
   src: local("EBGaramond"), local("EBGaramond-Bold"), local("EBGaramond Bold"),
-    url(".././assets/fonts/EBGaramond-Bold.woff2") format("woff2"),
-    url(".././assets/fonts/EBGaramond-Bold.woff") format("woff");
+    url("../assets/fonts/EBGaramond-Bold.woff2") format("woff2");
 }
 
 @font-face {
@@ -24,8 +22,7 @@
   font-style: italic;
   font-display: swap;
   src: local("EBGaramond"), local("EBGaramond-Italic"), local("EBGaramond Italic"),
-    url(".././assets/fonts/EBGaramond-Italic.woff2") format("woff2"),
-    url(".././assets/fonts/EBGaramond-Italic.woff") format("woff");
+    url("../assets/fonts/EBGaramond-Italic.woff2") format("woff2");
 }
 
 @font-face {
@@ -34,6 +31,5 @@
   font-style: italic;
   font-display: swap;
   src: local("EBGaramond"), local("EBGaramond-BoldItalic"), local("EBGaramond BoldItalic"),
-    url(".././assets/fonts/EBGaramond-BoldItalic.woff2") format("woff2"),
-    url(".././assets/fonts/EBGaramond-BoldItalic.woff") format("woff");
+    url("../assets/fonts/EBGaramond-BoldItalic.woff2") format("woff2");
 }
